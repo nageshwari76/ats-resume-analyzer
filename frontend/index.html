@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scanline — ATS Resume Analyzer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="grain"></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-mark">▣</span>
+      <span class="brand-name">SCANLINE</span>
+    </div>
+    <div class="topbar-tag">ATS COMPATIBILITY SCANNER</div>
+  </div>
+</header>
+
+<main>
+
+  <section class="intro">
+    <h1>Will the bot<br><span class="accent">read</span> your resume?</h1>
+    <p class="intro-sub">Most resumes are filtered by software before a human ever sees them. Drop yours in, paste the job description, and get the same kind of pass/fail read an ATS gives — plus exactly what to fix.</p>
+  </section>
+
+  <section class="input-deck">
+
+    <div class="panel" id="panel-resume">
+      <div class="panel-label"><span class="panel-index">01</span> RESUME FILE</div>
+      <label class="dropzone" id="dropzone" for="resume-input">
+        <div class="dropzone-icon">⇪</div>
+        <div class="dropzone-text" id="dropzone-text">Drop file or click to browse<br><span class="dropzone-sub">PDF · DOCX · TXT</span></div>
+      </label>
+      <input type="file" id="resume-input" accept=".pdf,.docx,.txt" hidden>
+    </div>
+
+    <div class="panel" id="panel-jd">
+      <div class="panel-label"><span class="panel-index">02</span> JOB DESCRIPTION</div>
+      <textarea id="jd-input" placeholder="Paste the full job posting here — the more complete it is, the more accurate the scan."></textarea>
+    </div>
+
+  </section>
+
+  <div class="run-row">
+    <button id="run-btn" class="run-btn">
+      <span class="run-btn-label">RUN SCAN</span>
+      <span class="run-btn-arrow">→</span>
+    </button>
+    <div class="run-error" id="run-error"></div>
+  </div>
+
+  <section class="results" id="results" hidden>
+
+    <div class="results-header">
+      <div class="scan-id" id="scan-id">SCAN //</div>
+      <div class="scan-divider"></div>
+    </div>
+
+    <div class="score-block">
+      <div class="gauge-wrap">
+        <svg viewBox="0 0 200 120" class="gauge-svg">
+          <path d="M 15 105 A 85 85 0 0 1 185 105" class="gauge-track"/>
+          <path d="M 15 105 A 85 85 0 0 1 185 105" class="gauge-fill" id="gauge-fill"/>
+        </svg>
+        <div class="gauge-readout">
+          <div class="gauge-number" id="gauge-number">0</div>
+          <div class="gauge-percent">%</div>
+        </div>
+        <div class="gauge-caption">MATCH SCORE</div>
+      </div>
+
+      <div class="verdict" id="verdict">
+        <div class="verdict-label" id="verdict-label">—</div>
+        <div class="verdict-desc" id="verdict-desc">—</div>
+      </div>
+    </div>
+
+    <div class="breakdown">
+      <div class="breakdown-row" data-key="keyword_match">
+        <div class="breakdown-name">KEYWORD MATCH</div>
+        <div class="breakdown-bar"><div class="breakdown-fill"></div></div>
+        <div class="breakdown-val">0%</div>
+      </div>
+      <div class="breakdown-row" data-key="semantic_similarity">
+        <div class="breakdown-name">CONTENT SIMILARITY</div>
+        <div class="breakdown-bar"><div class="breakdown-fill"></div></div>
+        <div class="breakdown-val">0%</div>
+      </div>
+      <div class="breakdown-row" data-key="section_completeness">
+        <div class="breakdown-name">STRUCTURE</div>
+        <div class="breakdown-bar"><div class="breakdown-fill"></div></div>
+        <div class="breakdown-val">0%</div>
+      </div>
+      <div class="breakdown-row" data-key="experience_match">
+        <div class="breakdown-name">EXPERIENCE FIT</div>
+        <div class="breakdown-bar"><div class="breakdown-fill"></div></div>
+        <div class="breakdown-val">0%</div>
+      </div>
+    </div>
+
+    <div class="detail-grid">
+
+      <div class="detail-card">
+        <div class="detail-title">MATCHED KEYWORDS <span class="detail-count" id="matched-count">0</span></div>
+        <div class="chip-row" id="matched-chips"></div>
+      </div>
+
+      <div class="detail-card">
+        <div class="detail-title">MISSING KEYWORDS <span class="detail-count" id="missing-count">0</span></div>
+        <div class="chip-row" id="missing-chips"></div>
+      </div>
+
+      <div class="detail-card full-span">
+        <div class="detail-title">FIX LIST</div>
+        <ul class="fix-list" id="fix-list"></ul>
+      </div>
+
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  <span>Heuristic scoring engine · not affiliated with any commercial ATS vendor</span>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
